@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - StudyVault</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="auth-page">
+
+<div class="auth-wrapper">
+    <div class="auth-left">
+        <h1>📘 StudyVault</h1>
+        <h2>Secure Notes for Smart Students</h2>
+        <p>Manage study notes, upload files, and access your learning materials safely.</p>
+    </div>
+
+    <div class="auth-box">
+        <h1>Login</h1>
+        <p>Welcome back to your workspace</p>
+
+        <form method="POST">
+            <input type="text" name="username" placeholder="Enter username" required>
+            <input type="password" name="password" placeholder="Enter password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <p>New user? <a href="/register">Create Account</a></p>
+        <p class="small">Admin Login: admin / admin123</p>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel - StudyVault</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Admin Dashboard</h2>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="container">
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3>Total Users</h3>
+            <p>{{ total_users }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Notes</h3>
+            <p>{{ total_notes }}</p>
+        </div>
+    </div>
+
+    <h2>All Notes</h2>
+
+    <div class="notes">
+        {% for note in notes %}
+        <div class="card">
+            <h3>{{ note[1] }}</h3>
+            <p>{{ note[2] }}</p>
+
+            <small>Uploaded by: {{ note[4] }}</small>
+
+            {% if note[3] %}
+            <br><br>
+            <a href="/uploads/{{ note[3] }}" target="_blank">View File</a>
+            {% endif %}
+
+            <br><br>
+            <a class="delete-btn" href="/delete/{{ note[0] }}">Delete</a>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

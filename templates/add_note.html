@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Note - StudyVault</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="auth-box">
+    <h1>Add New Note</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="text" name="title" placeholder="Note Title" required>
+
+        <textarea name="content" placeholder="Write your notes here..." required></textarea>
+
+        <input type="file" name="file">
+
+        <button type="submit">Save Note</button>
+    </form>
+
+    <p><a href="/dashboard">Back to Dashboard</a></p>
+</div>
+
+</body>
+</html>

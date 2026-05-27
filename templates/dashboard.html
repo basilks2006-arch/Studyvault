@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StudyVault Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>📘 StudyVault</h2>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="hero">
+    <h1>Welcome to Your Smart Notes Space</h1>
+    <p>Store notes, upload files, manage study materials, and keep everything secure.</p>
+    <a href="/add" class="hero-btn">+ Create New Note</a>
+</div>
+
+<div class="container">
+    <div class="dashboard-top">
+        <h2>My Notes</h2>
+        <input type="text" id="searchBox" placeholder="Search notes..." onkeyup="searchNotes()">
+    </div>
+
+    {% if notes %}
+    <div class="notes" id="notesList">
+        {% for note in notes %}
+        <div class="card">
+            <div class="card-icon">📝</div>
+            <h3>{{ note[1] }}</h3>
+            <p>{{ note[2] }}</p>
+
+            {% if note[3] %}
+            <a href="/uploads/{{ note[3] }}" target="_blank">📎 View File</a>
+            {% endif %}
+
+            <br><br>
+            <a class="edit-btn" href="/edit/{{ note[0] }}">Edit</a>
+            <a class="delete-btn" href="/delete/{{ note[0] }}">Delete</a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-box">
+        <h2>No notes yet</h2>
+        <p>Create your first study note now.</p>
+        <a href="/add">Add Note</a>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function searchNotes() {
+    let input = document.getElementById("searchBox").value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        let text = card.innerText.toLowerCase();
+        card.style.display = text.includes(input) ? "block" : "none";
+    });
+}
+</script>
+
+</body>
+</html>
